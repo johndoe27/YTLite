@@ -106,7 +106,7 @@ runs:
       if: ${{ inputs.tweak_url == '' && inputs.tweak_version != '' }}
       shell: bash
       run: |
-        deb_url="https://github.com/dayanch96/YTLite/releases/download/v${{ inputs.tweak_version }}/com.dvntm.ytlite_${{ inputs.tweak_version }}_iphoneos-arm.deb"
+        deb_url="https://github.com/johndoe27/YTLite/releases/download/v${{ inputs.tweak_version }}/com.dvntm.ytlite_${{ inputs.tweak_version }}_iphoneos-arm.deb"
         wget "$deb_url" --no-verbose --tries=3 --retry-connrefused -O ytplus.deb
 
     - name: Download YouTube Plus (by URL)
