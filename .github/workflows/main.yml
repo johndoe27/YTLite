@@ -53,7 +53,7 @@ on:
 
       tweak_version:
         description: "The version of the tweak to use. Enter the version manually from dayanch96/YTLite/releases or leave default"
-        default: "6.0"
+        default: "6.0.2"
         required: true
         type: string
 
@@ -148,6 +148,8 @@ jobs:
               info = plistlib.load(f)
           info.pop('UIDesignRequiresCompatibility', None)
           info['NSFaceIDUsageDescription'] = 'Face ID is required to authenticate.'
+          if 'CFBundleIcons~ipad' in info:
+              info['CFBundleIcons~ipad'].setdefault('CFBundleAlternateIcons', info.get('CFBundleIcons', {}).get('CFBundleAlternateIcons', {}))
           with open(path, 'wb') as f:
               plistlib.dump(info, f, fmt=plistlib.FMT_BINARY)
           EOF
